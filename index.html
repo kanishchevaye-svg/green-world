@@ -424,6 +424,114 @@ footer a {
         padding: 55px 0;
     }
 }
+
+
+/* ФОРМА ЗВОРОТНОГО ЗВ’ЯЗКУ — HTML5 ВАЛІДАЦІЯ */
+.contact-section {
+    padding: 65px 20px;
+    background: var(--light);
+    color: var(--dark);
+}
+.contact-container {
+    max-width: 680px;
+    margin: 0 auto;
+}
+.contact-section h2 {
+    text-align: center;
+    margin-bottom: 12px;
+    color: var(--green);
+}
+.contact-description {
+    text-align: center;
+    margin: 0 auto 28px;
+    max-width: 580px;
+}
+.contact-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(23, 59, 41, .10);
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 19px;
+}
+.form-group label {
+    font-weight: 700;
+    color: var(--dark);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 2px solid #cbdcc9;
+    border-radius: 10px;
+    background: #fbfdfb;
+    color: #263b2d;
+    font: inherit;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.form-group textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+.contact-form input:valid:not(:placeholder-shown),
+.contact-form textarea:valid:not(:placeholder-shown),
+.contact-form select:valid {
+    border-color: #4a9b5d;
+}
+.contact-form input:invalid:not(:placeholder-shown),
+.contact-form textarea:invalid:not(:placeholder-shown),
+.contact-form select:invalid {
+    border-color: #d9534f;
+    background: #fff8f7;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(36, 91, 59, .13);
+}
+.form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0;
+}
+.form-consent input {
+    margin-top: 6px;
+    accent-color: var(--green);
+}
+.form-consent label {
+    cursor: pointer;
+}
+.contact-submit {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    background: var(--green);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+.contact-submit:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+@media (max-width: 600px) {
+    .contact-section { padding: 42px 15px; }
+    .contact-form { padding: 20px; }
+}
+
 </style>
 </head>
 
@@ -440,6 +548,7 @@ footer a {
         <a href="#facts">Факти</a>
         <a href="#gallery">Галерея</a>
         <a href="#quiz">Вікторина</a>
+        <a href="#contact">Зв’язок</a>
     </div>
 </nav>
 
@@ -695,6 +804,68 @@ oninput="searchPlants()">
 </section>
 
 </main>
+
+
+<section id="contact" class="contact-section">
+    <div class="contact-container">
+        <h2>Зв’язатися з нами</h2>
+        <p class="contact-description">
+            Маєш запитання про рослини? Заповни форму —
+            будемо раді дізнатися, що тебе цікавить!
+        </p>
+
+        <form class="contact-form" id="contactForm" onsubmit="event.preventDefault(); alert('Дякуємо за повідомлення! Форма успішно пройшла перевірку.'); this.reset();">
+            <div class="form-group">
+                <label for="contactName">Твоє ім’я:</label>
+                <input type="text" id="contactName" name="name"
+                    placeholder="Введи своє ім’я" minlength="2" maxlength="30" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactEmail">Електронна пошта:</label>
+                <input type="email" id="contactEmail" name="email"
+                    placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactAge">Твій вік:</label>
+                <input type="number" id="contactAge" name="age"
+                    placeholder="Введи свій вік" min="12" max="99" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactTopic">Тема повідомлення:</label>
+                <select id="contactTopic" name="topic" required>
+                    <option value="" disabled selected>Обери тему</option>
+                    <option value="care">Догляд за рослинами</option>
+                    <option value="orchids">Орхідеї</option>
+                    <option value="flowers">Квіти та їхні види</option>
+                    <option value="other">Інше запитання</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="contactPhone">Номер телефону:</label>
+                <input type="tel" id="contactPhone" name="phone"
+                    placeholder="+380XXXXXXXXX" pattern="\+380[0-9]{9}"
+                    title="Введи номер у форматі +380 та 9 цифр" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactMessage">Твоє повідомлення:</label>
+                <textarea id="contactMessage" name="message" rows="4"
+                    placeholder="Напиши своє запитання..."></textarea>
+            </div>
+
+            <div class="form-consent">
+                <input type="checkbox" id="contactConsent" name="consent" required>
+                <label for="contactConsent">Погоджуюся на обробку введених даних</label>
+            </div>
+
+            <button type="submit" class="contact-submit">Надіслати повідомлення</button>
+        </form>
+    </div>
+</section>
 
 <footer>
 <h3>🌿 GREEN WORLD</h3>
